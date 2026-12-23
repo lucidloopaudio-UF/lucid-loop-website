@@ -1,160 +1,1039 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUCID LOOP — Smart MIDI & Melody Engine VST Plugin | Lucid Laboratory</title>
-  <meta name="description" content="Turn your hums and ideas into studio-ready Trap, Hip-Hop, and R&B MIDI progressions in seconds. Shape the mood and drag MIDI straight into your DAW." />
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>LUCID LOOP | Idea. Shape. Create.</title>
+  <meta name="description" content="Turn ideas into studio-ready MIDI melodies with LUCID LOOP for Windows in VST3 format.">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #070913; color: #F8FAFC; }
-    .glow-bg { background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.22), rgba(14, 165, 233, 0.08) 45%, transparent 70%); }
-    .btn-gradient { background: linear-gradient(90deg, #3B82F6 0%, #8B5CF6 100%); }
-    .btn-gradient:hover { opacity: 0.92; transform: translateY(-1px); }
+    :root {
+      --bg: #080a12;
+      --panel: #10131f;
+      --panel-strong: #151929;
+      --text: #f7f8fc;
+      --muted: #a6adbd;
+      --line: rgba(255, 255, 255, 0.09);
+      --blue: #40a9ff;
+      --cyan: #66d9ff;
+      --purple: #9d7cff;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 78% 8%, rgba(69, 125, 255, 0.11), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 10, 18, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(102, 217, 255, 0.32);
+      border-radius: 10px;
+      color: var(--cyan);
+      background: linear-gradient(135deg, rgba(64, 169, 255, 0.15), rgba(157, 124, 255, 0.12));
+    }
+
+    .brand-mark svg {
+      width: 21px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #3aa0ff, #7967ff);
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(78, 109, 240, 0.22);
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(78, 109, 240, 0.34);
+      filter: brightness(1.04);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.045);
+      box-shadow: none;
+    }
+
+    .button-small {
+      min-height: 42px;
+      padding: 9px 15px;
+    }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      align-items: center;
+      padding: 86px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(420px, 1.14fr);
+      align-items: center;
+      gap: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #badcff;
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 660px;
+      margin-bottom: 22px;
+      font-size: clamp(3.1rem, 6vw, 5.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--cyan), #91a7ff 58%, #c18cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 590px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .compatibility {
+      margin-top: 18px;
+      color: #7f8799;
+      font-size: 0.82rem;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 12% -8% -8% 5%;
+      z-index: -1;
+      border-radius: 50%;
+      background: rgba(72, 128, 255, 0.15);
+      filter: blur(55px);
+    }
+
+    .hero-media img {
+      width: 100%;
+      border-radius: 22px;
+      filter: drop-shadow(0 35px 55px rgba(0, 0, 0, 0.48));
+    }
+
+    .proof-strip {
+      border-block: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .proof-grid {
+      min-height: 116px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .proof-item {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-inline: 28px;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof-item:first-child {
+      padding-left: 0;
+    }
+
+    .proof-item:last-child {
+      border-right: 0;
+    }
+
+    .proof-icon {
+      flex: 0 0 auto;
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+
+    .proof-item strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .proof-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    section {
+      scroll-margin-top: 76px;
+    }
+
+    .section {
+      padding: 104px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2.1rem, 4vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .ui-frame {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto 44px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.36);
+    }
+
+    .ui-frame img {
+      width: 100%;
+      border-radius: 13px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+    }
+
+    .feature-card.feature-wide {
+      grid-column: span 2;
+    }
+
+    .feature-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(102, 217, 255, 0.24);
+      border-radius: 10px;
+      background: rgba(64, 169, 255, 0.08);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .feature-card h3 {
+      margin: 24px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pro-showcase {
+      border-block: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 50%, rgba(92, 117, 255, 0.14), transparent 28rem),
+        rgba(255, 255, 255, 0.012);
+    }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      align-items: center;
+      gap: 64px;
+    }
+
+    .pro-copy h2 {
+      margin: 12px 0 16px;
+      font-size: clamp(2.3rem, 5vw, 4.1rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .pro-copy > p {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .pro-tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 26px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pro-tools li {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(102, 217, 255, 0.13);
+      border-radius: 10px;
+      background: rgba(64, 169, 255, 0.045);
+      color: #dde7f7;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .pro-tools li::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(102, 217, 255, 0.12);
+      color: var(--cyan);
+      font-size: 0.72rem;
+    }
+
+    .pro-media {
+      position: relative;
+    }
+
+    .pro-media::before {
+      content: "";
+      position: absolute;
+      inset: 12% 4% -5%;
+      z-index: -1;
+      border-radius: 50%;
+      background: rgba(105, 101, 255, 0.16);
+      filter: blur(48px);
+    }
+
+    .pro-media img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .pricing {
+      border-block: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(64, 169, 255, 0.025));
+    }
+
+    .pricing-grid {
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-inline: auto;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 430px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+
+    .price-card.featured {
+      border-color: rgba(102, 217, 255, 0.45);
+      background: linear-gradient(145deg, rgba(64, 169, 255, 0.11), var(--panel) 52%);
+      box-shadow: 0 20px 60px rgba(64, 169, 255, 0.08);
+    }
+
+    .plan-tag {
+      margin-bottom: 12px;
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .price-card h3 {
+      margin-bottom: 4px;
+      font-size: 1.45rem;
+    }
+
+    .price-card .description {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .price {
+      margin: 24px 0 20px;
+      font-size: 3.2rem;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0;
+    }
+
+    .feature-list {
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      margin: 10px 0;
+      padding-left: 21px;
+      color: #d4d8e4;
+      font-size: 0.91rem;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .price-card .button {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    details:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    summary {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 780;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      max-width: 680px;
+      padding: 0 44px 24px 0;
+      color: var(--muted);
+    }
+
+    .final-cta {
+      padding: 92px 0;
+    }
+
+    .cta-box {
+      max-width: 980px;
+      margin-inline: auto;
+      padding: 64px 48px;
+      border: 1px solid rgba(102, 217, 255, 0.22);
+      border-radius: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0, rgba(64, 169, 255, 0.14), transparent 19rem),
+        var(--panel);
+    }
+
+    .cta-box h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .cta-box p {
+      margin-bottom: 26px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: #7f8799;
+    }
+
+    .footer-inner {
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      h1,
+      .lead {
+        margin-inline: auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .hero-media {
+        max-width: 720px;
+        margin-inline: auto;
+      }
+
+      .pro-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .pro-copy {
+        text-align: center;
+      }
+
+      .pro-copy > p {
+        margin-inline: auto;
+      }
+
+      .pro-media {
+        max-width: 620px;
+        margin-inline: auto;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 18px 0;
+      }
+
+      .proof-item {
+        border-right: 0;
+      }
+
+      .proof-item:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-card.feature-wide {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(var(--max), calc(100% - 32px));
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav > .button {
+        min-height: 40px;
+        padding-inline: 12px;
+        font-size: 0.78rem;
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 54px 0 70px;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions .button {
+        width: 100%;
+      }
+
+      .proof-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .proof-item,
+      .proof-item:first-child {
+        min-height: 78px;
+        padding: 12px;
+      }
+
+      .proof-item:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .proof-item:nth-child(even) {
+        border-right: 0;
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .feature-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pro-tools {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .feature-card {
+        min-height: 200px;
+      }
+
+      .price-card {
+        min-height: 410px;
+      }
+
+      .cta-box {
+        padding: 48px 20px;
+      }
+
+      .footer-inner {
+        min-height: 150px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white">
-
-  <!-- Navbar -->
-  <header class="border-b border-white/10 backdrop-blur-md sticky top-0 z-50 bg-[#070913]/80">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2 font-extrabold text-xl tracking-wider">
-        <span class="text-sky-400">LUCID</span><span class="text-indigo-400">LOOP</span>
-      </div>
-      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
-        <a href="#features" class="hover:text-white transition">Features</a>
-        <a href="#pricing" class="hover:text-white transition">Lite vs Pro</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-      </nav>
-      <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-lg shadow-indigo-500/25">
-        Download Free Lite
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="LUCID LOOP home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 13c2.2 0 2.2-6 4.4-6s2.2 10 4.4 10 2.2-14 4.4-14 2.2 18 4.4 18c.8 0 1.5-1.2 2.3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        LUCID LOOP
       </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#pro">Pro</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="button button-small" href="#download">Download Lite</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="glow-bg pt-16 pb-24 px-6">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 mb-6">
-          Smart MIDI & Melody Engine • Mac & Windows
-        </span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
-          Never Stare at an <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-purple-400">Empty Piano Roll</span> Again.
-        </h1>
-        <p class="text-lg text-slate-300 mb-8 leading-relaxed">
-          Turn your hums and musical ideas into studio-ready Trap, Hip-Hop, and R&B MIDI progressions in seconds. Shape every note and drag the MIDI straight onto your favorite synths.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 mb-5">
-          <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient text-center text-white font-bold px-8 py-4 rounded-xl text-base shadow-xl shadow-indigo-600/30 transition">
-            Download Free Lite Version
-          </a>
-          <a href="#pricing" class="text-center bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold px-7 py-4 rounded-xl text-base transition">
-            Compare Lite vs Pro
-          </a>
-        </div>
-        <p class="text-xs text-slate-400">
-          VST3 / AU • Works with FL Studio, Ableton Live, Logic Pro, Cubase & Studio One.
-        </p>
-      </div>
-
-      <div class="relative">
-        <div class="absolute -inset-2 bg-gradient-to-r from-sky-500/20 to-purple-600/20 blur-2xl rounded-3xl"></div>
-        <img src="box.png" alt="LUCID LOOP Smart MIDI Melody Engine VST Plugin" class="relative rounded-2xl border border-white/15 shadow-2xl w-full object-cover" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Problem / Solution -->
-  <section class="py-16 px-6 border-y border-white/10 bg-white/[0.02]">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-4">Beatblock Is Killing Your Momentum.</h2>
-      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-        You open your DAW ready to cook up, click around the piano roll for an hour, and still end up deleting everything. Music theory shouldn't slow down your creativity—and generic loop packs make your beats sound like everyone else's.
-      </p>
-      <p class="text-sky-400 font-semibold text-lg">
-        LUCID LOOP puts you in full control with infinite, 100% royalty-free MIDI ideas tailored to your exact vibe.
-      </p>
-    </div>
-  </section>
-
-  <!-- Features + UI Showcase -->
-  <section id="features" class="py-24 px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Your Ideas. Captured & Shaped in Seconds.</h2>
-        <p class="text-slate-400">Built by Lucid Laboratory to speed up your melody workflow while keeping 100% creative control in your hands.</p>
-      </div>
-
-      <div class="mb-16">
-        <img src="ui.png" alt="LUCID LOOP Interface" class="rounded-2xl border border-white/15 shadow-2xl mx-auto w-full max-w-4xl" />
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="text-xl font-bold text-sky-400 mb-2">Hum-to-MIDI & Instant Idea Spark</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Use the <strong>HUM</strong> feature to capture a melody straight from your voice into clean, editable MIDI notes—or hit <strong>GENERATE HIT</strong> to spark fresh genre-accurate progressions on demand.
-          </p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="text-xl font-bold text-indigo-400 mb-2">Mood, Complexity & Density Control</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Sculpt the exact emotion with dedicated performance knobs. Audition <strong>4 instant variations (A, B, C, D)</strong> and edit every single note directly inside the built-in piano roll.
-          </p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="text-xl font-bold text-purple-400 mb-2">Pro Harmony & MIDI Shaping Tools</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Level up your bounce with <strong>Fix Off-Scale</strong>, <strong>Auto Harmony</strong>, <strong>Bass from Chords</strong>, <strong>Chord Expand</strong>, and <strong>Pattern Mutate</strong>—plus built-in Cutoff, Res & ADSR to preview sounds fast.
-          </p>
-        </div>
-        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="text-xl font-bold text-sky-400 mb-2">Seamless Drag & Drop MIDI Workflow</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Happy with the progression? Hit <strong>DRAG MIDI</strong> and drop it straight onto your favorite VST synth, piano, or 808 track in FL Studio, Ableton, or Logic.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Comparison -->
-  <section id="pricing" class="py-24 px-6 border-t border-white/10 bg-white/[0.015]">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-14">
-        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Start Free Today</h2>
-        <p class="text-slate-400">Download LUCID LOOP Lite right now and get early-bird access when Pro unlocks.</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-8">
-        <!-- Free Lite -->
-        <div class="p-8 rounded-2xl bg-[#0C1021] border-2 border-sky-500/70 flex flex-col justify-between shadow-xl shadow-sky-500/10">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 mb-3">Available Now</span>
-            <h3 class="text-xl font-bold mb-1">LUCID LOOP Lite</h3>
-            <p class="text-slate-400 text-sm mb-6">Test the workflow in your DAW</p>
-            <div class="text-4xl font-extrabold mb-6">$0 <span class="text-sm font-normal text-slate-400">/ forever</span></div>
-            <ul class="space-y-3 text-sm text-slate-300 mb-8">
-              <li>✓ 5 MIDI generations per day</li>
-              <li>✓ Trap style & C Minor scale</li>
-              <li>✓ Fix Off-Scale tool included</li>
-              <li>✓ 4 Variations (A/B/C/D)</li>
-              <li>✓ Drag & Drop MIDI Export</li>
-            </ul>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Windows · VST3</span>
+          <h1>From idea to <span class="gradient-text">hook.</span></h1>
+          <p class="lead">Turn your voice and musical ideas into editable, royalty-free MIDI melodies built for your next beat.</p>
+          <div class="actions">
+            <a class="button" href="#download">Download free Lite</a>
+            <a class="button button-secondary" href="#features">Explore features</a>
           </div>
-          <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient block text-center w-full py-3.5 rounded-xl font-bold text-white transition">
-            Download Lite Free
-          </a>
+          <p class="compatibility">Compatible with Windows DAWs supporting VST3</p>
         </div>
 
-        <!-- Pro Version -->
-        <div class="p-8 rounded-2xl bg-gradient-to-b from-indigo-950/60 to-[#0C1021] border border-indigo-500/50 relative flex flex-col justify-between">
-          <span class="absolute -top-3.5 right-6 bg-indigo-600 text-xs font-bold uppercase px-3 py-1 rounded-full">Launch Offer — Save 58%</span>
-          <div>
-            <h3 class="text-xl font-bold mb-1">LUCID LOOP Pro</h3>
-            <p class="text-indigo-200 text-sm mb-6">Full unlimited MIDI & melody engine</p>
-            <div class="text-4xl font-extrabold mb-6">$29 <span class="text-lg font-normal line-through text-slate-400">$69</span> <span class="text-sm font-normal text-slate-300">one-time</span></div>
-            <ul class="space-y-3 text-sm text-slate-200 mb-8">
-              <li>✓ <strong>Unlimited</strong> MIDI & Melody Generations</li>
+        <div class="hero-media">
+          <img src="box.png" alt="LUCID LOOP plugin and packaging">
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip" aria-label="Product highlights">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <span class="proof-icon">~</span>
+          <div><strong>Melody tools</strong><span>Shape ideas fast</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">◫</span>
+          <div><strong>Fixed piano roll</strong><span>Edit every note</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">✦</span>
+          <div><strong>Smart tools</strong><span>Shape the harmony</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">↗</span>
+          <div><strong>Drag and drop</strong><span>Send MIDI to your DAW</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A faster melody workflow</span>
+          <h2>Keep the spark. Lose the busywork.</h2>
+          <p>LUCID LOOP helps you move from a rough idea to an editable progression without leaving your creative flow.</p>
+        </div>
+
+        <div class="ui-frame">
+          <img src="ui.png" alt="LUCID LOOP interface with piano roll and creative controls">
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-wide">
+            <span class="feature-number">01</span>
+            <div>
+              <h3>Turn ideas into MIDI</h3>
+              <p>Generate melodic ideas and shape them into clean, editable MIDI notes.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <div>
+              <h3>Shape every part</h3>
+              <p>Control mood, complexity, density and humanization.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <div>
+              <h3>Generate variations</h3>
+              <p>Audition A, B, C and D to find the right direction quickly.</p>
+            </div>
+          </article>
+          <article class="feature-card feature-wide">
+            <span class="feature-number">04</span>
+            <div>
+              <h3>Export straight into your DAW</h3>
+              <p>Drag the MIDI onto any instrument, 808 or piano track and keep creating.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pro-showcase" id="pro">
+      <div class="container pro-grid">
+        <div class="pro-copy">
+          <span class="eyebrow">LUCID LOOP Pro</span>
+          <h2>More control.<br><span class="gradient-text">More possibilities.</span></h2>
+          <p>Unlock an advanced toolkit for refining harmony, expanding ideas and building more detailed progressions—without leaving your workflow.</p>
+
+          <ul class="pro-tools">
+            <li>Auto Harmony</li>
+            <li>Fix Off-Scale</li>
+            <li>Bass from Chords</li>
+            <li>Chord Expand</li>
+            <li>Pattern Mutate</li>
+            <li>Suggestion Variations</li>
+            <li>Hum-to-MIDI</li>
+          </ul>
+
+          <a class="button" href="#pricing">See Lite vs Pro</a>
+        </div>
+
+        <div class="pro-media">
+          <img src="pro.png" alt="LUCID LOOP Pro interface and product presentation">
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Simple pricing</span>
+          <h2>Start free. Upgrade when it clicks.</h2>
+          <p>Try the complete melody workflow without committing to a plan.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card featured">
+            <span class="plan-tag">Available now</span>
+            <h3>LUCID LOOP Lite</h3>
+            <p class="description">Your essential melody starter kit</p>
+            <div class="price">$0 <small>/ forever</small></div>
+            <ul class="feature-list">
+              <li>Melody generation</li>
+              <li>Genre-focused presets</li>
+              <li>Editable piano roll</li>
+              <li>Drag and drop MIDI export</li>
+            </ul>
+            <a class="button" href="#download">Download Lite</a>
+          </article>
+
+          <article class="price-card">
+            <span class="plan-tag">Coming soon</span>
+            <h3>LUCID LOOP Pro</h3>
+            <p class="description">The complete creative toolkit</p>
+            <div class="price">$29 <small>/ early-bird</small></div>
+            <ul class="feature-list">
+              <li>Hum-to-MIDI generation</li>
+              <li>Advanced harmony tools</li>
+              <li>Fix off-scale and auto harmony</li>
+              <li>Bass, chords and pattern expansion</li>
+              <li>Expanded presets and workflows</li>
+            </ul>
+            <a class="button button-secondary" href="https://tally.so/r/" target="_blank" rel="noopener noreferrer">Join Pro VIP List ($29 Launch Deal)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Which platforms and formats are supported?</summary>
+            <p>LUCID LOOP is available for Windows in VST3 format.</p>
+          </details>
+          <details>
+            <summary>Is the generated MIDI royalty-free?</summary>
+            <p>Yes. You can use the MIDI ideas you generate in your own beats and commercial music projects.</p>
+          </details>
+          <details>
+            <summary>Can I edit the generated notes?</summary>
+            <p>Yes. Patterns open in a built-in piano roll so you can move, add or remove notes before exporting the MIDI.</p>
+          </details>
+          <details>
+            <summary>Is LUCID LOOP available for Mac?</summary>
+            <p>Not currently. This release is for Windows in VST3 format.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="download">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Stop scrolling. <span class="gradient-text">Start creating.</span></h2>
+          <p>Download LUCID LOOP Lite and turn your next idea into a melody.</p>
+          <a class="button" href="https://tally.so/r/xVZaKk" target="_blank" rel="noopener noreferrer">Get LUCID LOOP Lite</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">~</span>
+        LUCID LOOP
+      </a>
+      <span>© 2026 Lucid Laboratory</span>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
