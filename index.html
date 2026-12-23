@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCID LOOP — Smart MIDI & Melody Engine VST Plugin | Lucid Laboratory</title>
+  <meta name="description" content="Turn your hums and ideas into studio-ready Trap, Hip-Hop, and R&B MIDI progressions in seconds. Shape the mood and drag MIDI straight into your DAW." />
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #070913; color: #F8FAFC; }
+    .glow-bg { background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.22), rgba(14, 165, 233, 0.08) 45%, transparent 70%); }
+    .btn-gradient { background: linear-gradient(90deg, #3B82F6 0%, #8B5CF6 100%); }
+    .btn-gradient:hover { opacity: 0.92; transform: translateY(-1px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="border-b border-white/10 backdrop-blur-md sticky top-0 z-50 bg-[#070913]/80">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-xl tracking-wider">
+        <span class="text-sky-400">LUCID</span><span class="text-indigo-400">LOOP</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#pricing" class="hover:text-white transition">Lite vs Pro</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+      <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-lg shadow-indigo-500/25">
+        Download Free Lite
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="glow-bg pt-16 pb-24 px-6">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 mb-6">
+          Smart MIDI & Melody Engine • Mac & Windows
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+          Never Stare at an <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-purple-400">Empty Piano Roll</span> Again.
+        </h1>
+        <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+          Turn your hums and musical ideas into studio-ready Trap, Hip-Hop, and R&B MIDI progressions in seconds. Shape every note and drag the MIDI straight onto your favorite synths.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mb-5">
+          <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient text-center text-white font-bold px-8 py-4 rounded-xl text-base shadow-xl shadow-indigo-600/30 transition">
+            Download Free Lite Version
+          </a>
+          <a href="#pricing" class="text-center bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold px-7 py-4 rounded-xl text-base transition">
+            Compare Lite vs Pro
+          </a>
+        </div>
+        <p class="text-xs text-slate-400">
+          VST3 / AU • Works with FL Studio, Ableton Live, Logic Pro, Cubase & Studio One.
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-2 bg-gradient-to-r from-sky-500/20 to-purple-600/20 blur-2xl rounded-3xl"></div>
+        <img src="box.png" alt="LUCID LOOP Smart MIDI Melody Engine VST Plugin" class="relative rounded-2xl border border-white/15 shadow-2xl w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem / Solution -->
+  <section class="py-16 px-6 border-y border-white/10 bg-white/[0.02]">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-4">Beatblock Is Killing Your Momentum.</h2>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+        You open your DAW ready to cook up, click around the piano roll for an hour, and still end up deleting everything. Music theory shouldn't slow down your creativity—and generic loop packs make your beats sound like everyone else's.
+      </p>
+      <p class="text-sky-400 font-semibold text-lg">
+        LUCID LOOP puts you in full control with infinite, 100% royalty-free MIDI ideas tailored to your exact vibe.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features + UI Showcase -->
+  <section id="features" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Your Ideas. Captured & Shaped in Seconds.</h2>
+        <p class="text-slate-400">Built by Lucid Laboratory to speed up your melody workflow while keeping 100% creative control in your hands.</p>
+      </div>
+
+      <div class="mb-16">
+        <img src="ui.png" alt="LUCID LOOP Interface" class="rounded-2xl border border-white/15 shadow-2xl mx-auto w-full max-w-4xl" />
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
+          <h3 class="text-xl font-bold text-sky-400 mb-2">Hum-to-MIDI & Instant Idea Spark</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Use the <strong>HUM</strong> feature to capture a melody straight from your voice into clean, editable MIDI notes—or hit <strong>GENERATE HIT</strong> to spark fresh genre-accurate progressions on demand.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
+          <h3 class="text-xl font-bold text-indigo-400 mb-2">Mood, Complexity & Density Control</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Sculpt the exact emotion with dedicated performance knobs. Audition <strong>4 instant variations (A, B, C, D)</strong> and edit every single note directly inside the built-in piano roll.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
+          <h3 class="text-xl font-bold text-purple-400 mb-2">Pro Harmony & MIDI Shaping Tools</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Level up your bounce with <strong>Fix Off-Scale</strong>, <strong>Auto Harmony</strong>, <strong>Bass from Chords</strong>, <strong>Chord Expand</strong>, and <strong>Pattern Mutate</strong>—plus built-in Cutoff, Res & ADSR to preview sounds fast.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-white/[0.03] border border-white/10">
+          <h3 class="text-xl font-bold text-sky-400 mb-2">Seamless Drag & Drop MIDI Workflow</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Happy with the progression? Hit <strong>DRAG MIDI</strong> and drop it straight onto your favorite VST synth, piano, or 808 track in FL Studio, Ableton, or Logic.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Comparison -->
+  <section id="pricing" class="py-24 px-6 border-t border-white/10 bg-white/[0.015]">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Start Free Today</h2>
+        <p class="text-slate-400">Download LUCID LOOP Lite right now and get early-bird access when Pro unlocks.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Free Lite -->
+        <div class="p-8 rounded-2xl bg-[#0C1021] border-2 border-sky-500/70 flex flex-col justify-between shadow-xl shadow-sky-500/10">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 mb-3">Available Now</span>
+            <h3 class="text-xl font-bold mb-1">LUCID LOOP Lite</h3>
+            <p class="text-slate-400 text-sm mb-6">Test the workflow in your DAW</p>
+            <div class="text-4xl font-extrabold mb-6">$0 <span class="text-sm font-normal text-slate-400">/ forever</span></div>
+            <ul class="space-y-3 text-sm text-slate-300 mb-8">
+              <li>✓ 5 MIDI generations per day</li>
+              <li>✓ Trap style & C Minor scale</li>
+              <li>✓ Fix Off-Scale tool included</li>
+              <li>✓ 4 Variations (A/B/C/D)</li>
+              <li>✓ Drag & Drop MIDI Export</li>
+            </ul>
+          </div>
+          <a href="https://tally.so" target="_blank" rel="noopener noreferrer" class="btn-gradient block text-center w-full py-3.5 rounded-xl font-bold text-white transition">
+            Download Lite Free
+          </a>
+        </div>
+
+        <!-- Pro Version -->
+        <div class="p-8 rounded-2xl bg-gradient-to-b from-indigo-950/60 to-[#0C1021] border border-indigo-500/50 relative flex flex-col justify-between">
+          <span class="absolute -top-3.5 right-6 bg-indigo-600 text-xs font-bold uppercase px-3 py-1 rounded-full">Launch Offer — Save 58%</span>
+          <div>
+            <h3 class="text-xl font-bold mb-1">LUCID LOOP Pro</h3>
+            <p class="text-indigo-200 text-sm mb-6">Full unlimited MIDI & melody engine</p>
+            <div class="text-4xl font-extrabold mb-6">$29 <span class="text-lg font-normal line-through text-slate-400">$69</span> <span class="text-sm font-normal text-slate-300">one-time</span></div>
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li>✓ <strong>Unlimited</strong> MIDI & Melody Generations</li>
